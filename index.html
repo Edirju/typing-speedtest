@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Typing Speed Test</title>
+  <link rel="stylesheet" href="./assets/css/global.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <header class="header">
+      <picture class="brand">
+        <source media="(width >= 768px)" srcset="./assets/images/logo-large.svg">
+        <img src="./assets/images/logo-small.svg" alt="icon typing speed test">
+      </picture>
+      <div class="best-score">
+        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="18" fill="none" viewBox="0 0 21 18">
+          <path fill="#f4dc73"
+            d="M19.406 2.25c.457 0 .844.387.844.844v1.969c0 1.265-.809 2.566-2.18 3.55-1.125.809-2.46 1.301-3.867 1.477-1.125 1.828-2.39 2.566-2.39 2.566v2.531H13.5c1.23 0 2.25.739 2.25 1.97v.421c0 .246-.21.422-.422.422H4.922a.406.406 0 0 1-.422-.422v-.422c0-1.23.984-1.968 2.25-1.968h1.688v-2.532s-1.301-.738-2.426-2.566c-1.407-.176-2.742-.668-3.867-1.477C.773 7.63 0 6.328 0 5.063v-1.97c0-.456.352-.843.844-.843H4.5V.844C4.5.387 4.852 0 5.344 0h9.562c.457 0 .844.387.844.844V2.25zM3.48 6.785c.422.317.915.563 1.477.774A12.7 12.7 0 0 1 4.5 4.5H2.25v.563c0 .421.352 1.125 1.23 1.722M18 5.062V4.5h-2.285a12.7 12.7 0 0 1-.457 3.059c.562-.211 1.055-.457 1.476-.774C17.367 6.363 18 5.66 18 5.062" />
+        </svg>
+        <p class="best-score_text">
+          <span id="high-score-label"></span>
+          <span id="high-score"></span>
+          WPM
+        </p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="control-panel">
+        <div class="metrics">
+          <div class="metric-item">WPM: <span id="current-wpm" class="char-white">0</span></div>
+          <div class="metric-item">Accuracy:
+            <span id="current-accuracy" class="char-red">100</span><span class="char-red">%</span>
+          </div>
+          <div class="metric-item">Time: <span id="timer-display" class="char-yellow">0:60</span></div>
+        </div>
+
+        <div class="config">
+          <div class="setting-group">
+            <span class="label">Difficulty:</span>
+            <div class="desktop-toggle" id="diff-buttons">
+              <button class="btn-toggle active" data-value="easy">Easy</button>
+              <button class="btn-toggle" data-value="medium">Medium</button>
+              <button class="btn-toggle " data-value="hard">Hard</button>
+            </div>
+
+            <select name="diff" id="diff-select-mobile" class="mobile-select">
+              <!-- <option value="" selected>Difficulty</option> -->
+              <option value="easy" selected>Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <span class="label">Mode:</span>
+            <div class="desktop-toggle" id="mode-buttons">
+              <button class="btn-toggle active" data-value="timed">Timed (60s)</button>
+              <button class="btn-toggle" data-value="passage">Passage</button>
+            </div>
+
+            <select class="mobile-select" name="mode" id="mode-select-mobile">
+              <!-- <option value="" selected>Mode</option> -->
+              <option value="timed" selected>Timed (60s)</option>
+              <option value="passage">Passage</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="typing-container">
+        <div class="text-display blurred" id="text-display"></div>
+
+        <div id="start-modal" class="modal-overlay">
+          <button id="start-btn" class="btn-primary">Start Typing Test</button>
+          <p>Or click the text and start typing</p>
+        </div>
+
+        <footer class="test-footer">
+          <button id="restart-btn" class="btn-restart hidden">
+            <span>Restart Test</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20">
+              <path fill="#fff"
+                d="M1.563 1.281h.949c.246 0 .422.211.422.457l-.07 3.446a8.6 8.6 0 0 1 7.277-3.868c4.816 0 8.718 3.938 8.718 8.72-.035 4.816-3.937 8.683-8.718 8.683a8.86 8.86 0 0 1-5.871-2.215.446.446 0 0 1 0-.633l.703-.703c.14-.14.386-.14.562 0 1.23 1.09 2.813 1.723 4.606 1.723A6.88 6.88 0 0 0 17.03 10c0-3.797-3.093-6.89-6.89-6.89-2.813 0-5.203 1.687-6.293 4.078l4.43-.106c.245 0 .456.176.456.422v.95c0 .245-.21.421-.421.421h-6.75a.406.406 0 0 1-.422-.422v-6.75c0-.21.175-.422.422-.422" />
+            </svg>
+          </button>
+        </footer>
+      </section>
+
+    </main>
+
+    <!-- modal hidden -->
+    <div id="results-modal" class="modal-full hidden">
+      <div class="container modal-container">
+        <div class="header">
+          <picture class="brand">
+            <source media="(width >= 768px)" srcset="./assets/images/logo-large.svg">
+            <img src="./assets/images/logo-small.svg" alt="icon typing speed test">
+          </picture>
+          <div class="best-score">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="18" fill="none" viewBox="0 0 21 18">
+              <path fill="#f4dc73"
+                d="M19.406 2.25c.457 0 .844.387.844.844v1.969c0 1.265-.809 2.566-2.18 3.55-1.125.809-2.46 1.301-3.867 1.477-1.125 1.828-2.39 2.566-2.39 2.566v2.531H13.5c1.23 0 2.25.739 2.25 1.97v.421c0 .246-.21.422-.422.422H4.922a.406.406 0 0 1-.422-.422v-.422c0-1.23.984-1.968 2.25-1.968h1.688v-2.532s-1.301-.738-2.426-2.566c-1.407-.176-2.742-.668-3.867-1.477C.773 7.63 0 6.328 0 5.063v-1.97c0-.456.352-.843.844-.843H4.5V.844C4.5.387 4.852 0 5.344 0h9.562c.457 0 .844.387.844.844V2.25zM3.48 6.785c.422.317.915.563 1.477.774A12.7 12.7 0 0 1 4.5 4.5H2.25v.563c0 .421.352 1.125 1.23 1.722M18 5.062V4.5h-2.285a12.7 12.7 0 0 1-.457 3.059c.562-.211 1.055-.457 1.476-.774C17.367 6.363 18 5.66 18 5.062" />
+            </svg>
+            <p class="best-score_text">
+              <span id="high-score-label"></span>
+              <span id="high-score"></span>
+              WPM
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-card">
+          <div id="confetti-container" class="confetti-overlay hidden"></div>
+          <img id="res-icon" src="./assets/images/icon-completed.svg" alt="status icon" class="modal-icon">
+          <div class="modal-text">
+            <h2 id="res-title">Test completed</h2>
+            <p id="res-subtitle">Solid run. Keep pushing to beat your high score.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">WPM</span>
+              <span id="res-wpm" class="stat-value char-white">0</span>
+            </div>
+
+            <div class="stat-box">
+              <span class="stat-label">Accuracy</span>
+              <span id="res-acc" class="stat-value char-red">0%</span>
+            </div>
+
+            <div class="stat-box">
+              <span class="stat-label">Characters</span>
+              <span id="res-chars" class="stat-value"><span class="char-correct">0</span>/<span
+                  class="char-error">0</span></span>
+            </div>
+          </div>
+
+          <button id="res-restart-btn" class="btn-primary">
+            Go Again
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20">
+              <path fill="currentColor"
+                d="M1.563 1.281h.949c.246 0 .422.211.422.457l-.07 3.446a8.6 8.6 0 0 1 7.277-3.868c4.816 0 8.718 3.938 8.718 8.72-.035 4.816-3.937 8.683-8.718 8.683a8.86 8.86 0 0 1-5.871-2.215.446.446 0 0 1 0-.633l.703-.703c.14-.14.386-.14.562 0 1.23 1.09 2.813 1.723 4.606 1.723A6.88 6.88 0 0 0 17.03 10c0-3.797-3.093-6.89-6.89-6.89-2.813 0-5.203 1.687-6.293 4.078l4.43-.106c.245 0 .456.176.456.422v.95c0 .245-.21.421-.421.421h-6.75a.406.406 0 0 1-.422-.422v-6.75c0-.21.175-.422.422-.422" />
+            </svg>
+          </button>
+          <!-- <h2 id="res-title">Test Complete!</h2>
+          <p id="res-subtitle">Solid run. Keep pushing to beat your high score.</p>
+          <div class="results-grid">
+            <div class="res-box"><span id="res-wpm">0</span><label>WPM</label></div>
+            <div class="res-box"><span id="res-acc">0%</span><label>Accuracy</label></div>
+            <div class="res-box"><span id="res-chars">0/0</span><label>Characters</label></div>
+          </div>
+          <button class="btn-primary" onclick="location.reload()">Restart Test</button> -->
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+
+</html>
